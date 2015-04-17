@@ -104,4 +104,17 @@ TODO: `@:classCode`
 
 ### Function code injection
 
-TODO: `@:functionCode`
+We can use `@:functionCode` metadata for a method to generate raw C# code inside a method body. It completely replaces any haxe expressions in method body. For example:
+
+```haxe
+@:functionCode("return (v is int);")
+function isInt(v:Dynamic):Bool {
+    return false;
+}
+```
+will generate:
+```cs
+public virtual bool isInt(object v) {
+	return (v is int);
+}
+```
