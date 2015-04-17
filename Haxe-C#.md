@@ -80,6 +80,8 @@ Haxe automatically adds `NET_xx` defines where `xx` is major and minor version n
 
 ## Injecting raw C# code
 
+### Expression injection
+
 In some cases it may be needed to inject raw C# code into Haxe-generated code. This is possible by using `untyped __cs__` call, for example:
 
 ```haxe
@@ -95,3 +97,11 @@ public inline function isBool(v:Dynamic):Bool {
     return untyped __cs__("{0} is bool", v);
 }
 ```
+
+### Class code injection
+
+TODO: `@:classCode`
+
+### Function code injection
+
+TODO: `@:functionCode`
