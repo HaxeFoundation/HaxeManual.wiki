@@ -77,3 +77,21 @@ Haxe automatically adds `NET_xx` defines where `xx` is major and minor version n
 - `@:event` on variables generate an event delegate (this also requires pairing `add_EventName`, `remove_EventName` methods with relevant signatures (TODO: this requires better explanation with an example)
 - `@:protected` on a field: mark field as protected instead of public (could affect reflection, but useful for hiding fields when providing API for use from outside Haxe)
 - `@:struct` on a class: generate struct instead of class
+
+## Injecting raw C# code
+
+In some cases it may be needed to inject raw C# code into Haxe-generated code. This is possible by using `untyped __cs__` call, for example:
+
+```haxe
+public function isBool(v:Dynamic):Bool {
+    return untyped __cs__("v is bool");
+}
+```
+
+The `untyped __cs__` syntax also supports *code interpolation* which means that you can insert haxe expressions into injected C# code. For example, the example above could have been made `inline`, but because it always generates "v is bool", it won't work when the given argument is not named "v" in the calling scope. To deal with that, we could rewrite our function using code interpolation, as follows:
+
+```haxe
+public inline function isBool(v:Dynamic):Bool {
+    return untyped __cs__("{0} is bool", v);
+}
+```
