@@ -1,3 +1,5 @@
+> The following content is here temporarily and is intended to be in Haxe Manual (target details chapter: http://haxe.org/manual/target-details.html). As soon as it's ready, it will be moved to the official manual.
+
 ## Getting started
 
 Haxe can be used as a language for .NET platform through its C# target. Let's make a simple program using .NET `Console` class:
