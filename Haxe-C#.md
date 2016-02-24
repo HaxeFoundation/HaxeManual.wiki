@@ -55,6 +55,7 @@ Some changes are performed to type naming of C# classes to make them fit into Ha
 
  * namespaces are lowercased to follow haxe package naming rules, so i.e. `UnityEngine` becomes `unityengine` (note that `System` namespace is also prefixed with `cs`, so `System.Core` becomes `cs.system.core`)
  * inner classes are generated as `OuterClassName_InnerClassName` and placed into the `OuterClassName` module. So for example for an inner class `B` inside a class `A` inside a namespace `Something`, the full haxe type path will be `something.A.A_B`. Note however, that if you do `import something.A`, both `A` and `A_B` class will be available within your module as per standard Haxe import mechanism.
+ * classes with type parameters have numbers of type params appended to their name, for example `Dictionary<K,V>` becomes `Dictionary_2<K,V>`
  
  
 ## Defines
